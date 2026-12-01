@@ -19,8 +19,8 @@
  
      --secondary1-colour: rgba(50,50,50,0.3);
      --secondary2-colour: rgba(100,100,100,0.5);
-     --secondary3-colour: rgba(0,0,0,0.6);
-     --secondary4-colour: rgba(0,0,0,0.3);
+     --secondary3-colour: rgba(0,0,0,0.78);
+     --secondary4-colour: rgba(0,0,0,0.55);
 
 }
   
@@ -31,3 +31,21 @@ Background Img: https://wpblink.com/sites/default/files/wallpaper/anime/66761/sw
 
 The items above are not owned by me, They go to there respected owners 
 */
+
+/* Keyboard focus and reduced motion */
+:root { --local-theme-focus: #ffb5b5; }
+
+#app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--local-theme-focus);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    :root, .theme-light { --local-theme-focus: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(button, a[href], input, select, textarea, [tabindex], [role="button"]) {
+        transition-duration: 0s !important;
+    }
+}
