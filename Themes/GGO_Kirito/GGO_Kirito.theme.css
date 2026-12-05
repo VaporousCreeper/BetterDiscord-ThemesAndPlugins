@@ -1,33 +1,302 @@
 /**
  * @name GGO Kirito
- * @author VaporousCreeper
- * @version 1.4.X
- * @description A theme with Kirito and Deathgun fighting in GGO (Gun Gale Online)
+ * @author VaporousCreeper (updated for Vencord / Discord visual refresh)
+ * @version 2.0.0
+ * @description Kirito and Deathgun fighting in GGO (Gun Gale Online). Self-contained rewrite that uses Discord CSS variables instead of hashed class names, so it survives Discord updates.
  * @source https://github.com/VaporousCreeper/BetterDiscord-ThemesAndPlugins/tree/master/Themes/GGO_Kirito
  */
 
-@import url('https://raw.githack.com/VaporousCreeper/BetterDiscord-ThemesAndPlugins/master/Themes/GGO_Kirito/core.css');
+:root {
+    --background: url('https://images.alphacoders.com/632/632525.png');
+    --activetext-colour: white;
 
-:root{
-     --background: url('https://images.alphacoders.com/632/632525.png');
-     --activetext-colour: white;
- 
-     --primary1-colour: red;
-     --primary2-colour: rgba(255,0,0,0.5);
-     --primary3-colour: rgba(100,0,0,0.6);
-     --primary4-colour: rgba(100,0,0,0.4);
- 
-     --secondary1-colour: rgba(50,50,50,0.3);
-     --secondary2-colour: rgba(100,100,100,0.5);
-     --secondary3-colour: rgba(0,0,0,0.6);
-     --secondary4-colour: rgba(0,0,0,0.3);
+    --primary1-colour: red;
+    --primary2-colour: rgba(255, 0, 0, 0.5);
+    --primary3-colour: rgba(100, 0, 0, 0.6);
+    --primary4-colour: rgba(100, 0, 0, 0.4);
 
+    --secondary1-colour: rgba(50, 50, 50, 0.3);
+    --secondary2-colour: rgba(100, 100, 100, 0.5);
+    --secondary3-colour: rgba(0, 0, 0, 0.6);
+    --secondary4-colour: rgba(0, 0, 0, 0.3);
+
+    /* popouts / menus / modals: darker + blur so text stays readable */
+    --ggo-popout: rgba(10, 10, 10, 0.85);
+    --ggo-blur: blur(12px);
 }
-  
-/*
-Theme Owned and Made by VaporousCreeper#9514
-  
-Background Img: https://wpblink.com/sites/default/files/wallpaper/anime/66761/sword-art-online-ii-wallpapers-hd-66761-327252.png 
 
-The items above are not owned by me, They go to there respected owners 
-*/
+/* ---------- Background image ---------- */
+html, body {
+    background: #000 !important;
+}
+
+#app-mount {
+    background: var(--background) center / cover no-repeat fixed !important;
+}
+
+/* ---------- Make Discord's surfaces transparent (old + refresh variables) ---------- */
+:root,
+.theme-dark, .theme-darker, .theme-midnight, .theme-light,
+.visual-refresh, .visual-refresh.theme-dark, .visual-refresh.theme-darker, .visual-refresh.theme-midnight {
+    /* legacy variables */
+    --background-primary: transparent;
+    --background-secondary: var(--secondary4-colour);
+    --background-secondary-alt: var(--secondary3-colour);
+    --background-tertiary: var(--secondary4-colour);
+    --background-accent: var(--primary3-colour);
+    --background-floating: var(--ggo-popout);
+    --background-nested-floating: var(--ggo-popout);
+    --background-mobile-primary: transparent;
+    --background-mobile-secondary: var(--secondary4-colour);
+    --chat-background: transparent;
+    --channeltextarea-background: var(--secondary3-colour);
+    --modal-background: var(--ggo-popout);
+    --modal-footer-background: var(--secondary3-colour);
+    --input-background: var(--secondary3-colour);
+    --deprecated-card-bg: var(--secondary1-colour);
+    --deprecated-store-bg: transparent;
+    --home-background: transparent;
+
+    /* visual refresh variables */
+    --app-frame-background: transparent;
+    --background-base-lowest: var(--secondary4-colour);
+    --background-base-lower: var(--secondary4-colour);
+    --background-base-low: var(--secondary4-colour);
+    --background-surface-high: var(--secondary3-colour);
+    --background-surface-higher: var(--ggo-popout);
+    --background-surface-highest: var(--ggo-popout);
+    --bg-base-primary: transparent;
+    --bg-base-secondary: var(--secondary4-colour);
+    --bg-base-tertiary: var(--secondary4-colour);
+    --bg-surface-overlay: var(--ggo-popout);
+    --bg-surface-overlay-tmp: var(--ggo-popout);
+    --bg-surface-raised: var(--secondary3-colour);
+    --bg-mod-faint: var(--secondary1-colour);
+    --bg-mod-subtle: var(--secondary2-colour);
+    --bg-mod-strong: var(--primary4-colour);
+    --background-mod-subtle: var(--secondary1-colour);
+    --background-mod-normal: var(--secondary2-colour);
+    --background-mod-strong: var(--primary4-colour);
+    --chat-input-container-background: var(--secondary3-colour);
+    --card-background-default: var(--secondary1-colour);
+    --card-primary-bg: var(--secondary1-colour);
+    --card-secondary-bg: var(--secondary3-colour);
+    --input-background-default: var(--secondary3-colour);
+    --user-profile-overlay-background: var(--ggo-popout);
+
+    /* hover / selection */
+    --background-modifier-hover: var(--secondary1-colour);
+    --background-modifier-active: var(--primary4-colour);
+    --background-modifier-selected: var(--primary3-colour);
+    --background-modifier-accent: var(--primary4-colour);
+    --background-message-hover: var(--secondary1-colour);
+    --interactive-background-hover: var(--secondary1-colour);
+    --interactive-background-active: var(--primary4-colour);
+    --interactive-background-selected: var(--primary3-colour);
+
+    /* borders */
+    --border-subtle: rgba(255, 0, 0, 0.15);
+    --border-faint: rgba(255, 0, 0, 0.08);
+    --border-normal: rgba(255, 0, 0, 0.25);
+    --border-strong: rgba(255, 0, 0, 0.4);
+
+    /* accent = red */
+    --brand-500: #e00000;
+    --brand-560: #b00000;
+    --brand-experiment: #e00000;
+    --brand-experiment-560: #b00000;
+    --text-brand: var(--primary1-colour);
+    --text-link: #ff4d4d;
+    --control-brand-foreground: var(--primary1-colour);
+    --control-brand-foreground-new: var(--primary1-colour);
+    --interactive-active: var(--activetext-colour);
+    --interactive-hover: #ffd0d0;
+    --interactive-text-active: var(--activetext-colour);
+    --button-filled-brand-background: var(--primary3-colour);
+    --button-filled-brand-background-hover: var(--primary2-colour);
+    --button-filled-brand-background-active: var(--primary1-colour);
+    --button-filled-brand-text: var(--activetext-colour);
+    --mention-background: var(--primary4-colour);
+    --mention-foreground: var(--activetext-colour);
+    --info-help-background: var(--primary4-colour);
+    --info-help-foreground: var(--primary1-colour);
+
+    /* message highlights */
+    --background-mentioned: rgba(255, 0, 0, 0.12);
+    --background-mentioned-hover: rgba(255, 0, 0, 0.18);
+    --info-warning-foreground: var(--primary1-colour);
+
+    /* scrollbars */
+    --scrollbar-thin-thumb: var(--primary2-colour);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: var(--primary2-colour);
+    --scrollbar-auto-track: transparent;
+    --scrollbar-auto-scrollbar-color-thumb: var(--primary2-colour);
+    --scrollbar-auto-scrollbar-color-track: transparent;
+}
+
+/* ---------- Hard-coded backgrounds Discord doesn't route through variables ---------- */
+[class*="bg_"],
+[class*="app_"] > [class*="layers_"],
+[class*="layer_"]:not([class*="layerContainer"]),
+[class*="base_"],
+[class*="content_"][class*="container_"],
+[class*="chat_"],
+[class*="chatContent_"],
+[class*="container_"][class*="themed_"],
+[class*="title_"][class*="container_"][class*="themed_"],
+[class*="sidebar_"],
+[class*="guilds_"],
+[class*="privateChannels_"],
+[class*="scroller_"][class*="thin_"],
+[class*="membersWrap_"],
+[class*="members_"],
+[class*="pageWrapper_"],
+[class*="standardSidebarView_"],
+[class*="contentRegion_"],
+[class*="contentRegionScroller_"],
+[class*="sidebarRegionScroller_"],
+[class*="nowPlayingColumn_"],
+[class*="peopleColumn_"],
+[class*="callContainer_"],
+[class*="wrapper_"][class*="guildSeparator"],
+[class*="form_"],
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+    background: transparent !important;
+}
+
+/* Settings sidebar + server list get the dark tint */
+[class*="sidebarRegion_"],
+nav[class*="guilds_"],
+[class*="sidebar_"] > [class*="panels_"] {
+    background: var(--secondary4-colour) !important;
+}
+
+/* Chat input */
+[class*="channelTextArea_"] [class*="scrollableContainer_"],
+[class*="channelTextArea_"] > [class*="scrollableContainer_"] {
+    background: var(--secondary3-colour) !important;
+    border: 1px solid var(--primary4-colour);
+}
+
+/* ---------- Floating things: menus, popouts, modals, tooltips ---------- */
+[class*="menu_"],
+[class*="popout_"],
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"],
+[class*="root_"][role="dialog"],
+[class*="modal_"],
+[class*="focusLock_"] > [class*="root_"],
+[class*="autocomplete_"],
+[class*="contentWrapper_"][class*="expressionPicker"],
+[class*="positionContainer_"] > [class*="drawerSizingWrapper_"],
+[class*="tooltip_"]:not([class*="tooltipPointer"]) {
+    background: var(--ggo-popout) !important;
+    backdrop-filter: var(--ggo-blur);
+    border: 1px solid var(--primary4-colour);
+}
+
+/* Context menu items */
+[class*="menu_"] [class*="item_"]:hover,
+[class*="menu_"] [class*="item_"][class*="focused_"] {
+    background: var(--primary3-colour) !important;
+    color: var(--activetext-colour) !important;
+}
+
+/* ---------- Channels ---------- */
+[class*="containerDefault_"] [class*="link_"]:hover,
+[class*="wrapper_"][class*="modeConnected"],
+[class*="modeSelected_"] [class*="link_"],
+[class*="wrapper_"][class*="modeSelected_"] [class*="link_"] {
+    background: var(--primary4-colour) !important;
+}
+
+[class*="modeSelected_"] [class*="link_"],
+[class*="modeSelected_"] [class*="name_"] {
+    color: var(--activetext-colour) !important;
+    box-shadow: inset 3px 0 0 var(--primary1-colour);
+}
+
+/* DMs list selected */
+[class*="privateChannels_"] [class*="selected_"] [class*="interactive_"],
+[class*="channel_"] [class*="selected_"] {
+    background: var(--primary3-colour) !important;
+}
+
+/* ---------- Servers ---------- */
+[class*="listItem_"] [class*="pill_"] [class*="item_"] {
+    background: var(--primary1-colour) !important;
+}
+
+/* ---------- Messages ---------- */
+[class*="message_"]:hover,
+[class*="message_"][class*="selected_"] {
+    background: var(--secondary1-colour) !important;
+}
+
+[class*="mentioned_"] {
+    background: rgba(255, 0, 0, 0.12) !important;
+}
+[class*="mentioned_"]::before {
+    background: var(--primary1-colour) !important;
+}
+
+.mention, [class*="mention"][class*="interactive"] {
+    background: var(--primary4-colour) !important;
+    color: var(--activetext-colour) !important;
+}
+
+[class*="embedFull_"],
+[class*="wrapperAudio_"],
+[class*="wrapperControlsHidden_"],
+[class*="attachment_"] {
+    background: var(--secondary3-colour) !important;
+    border-color: var(--primary1-colour) !important;
+}
+
+[class*="reaction_"] {
+    background: var(--secondary3-colour) !important;
+}
+[class*="reaction_"][class*="reactionMe_"] {
+    background: var(--primary4-colour) !important;
+    border-color: var(--primary1-colour) !important;
+}
+
+[class*="codeContainer_"] pre,
+code.inline,
+.hljs {
+    background: var(--secondary3-colour) !important;
+}
+
+/* New messages divider */
+[class*="divider_"][class*="isUnread_"] { border-color: var(--primary1-colour) !important; }
+[class*="unreadPill_"], [class*="newMessagesBar_"] { background: var(--primary3-colour) !important; }
+
+/* ---------- Voice ---------- */
+[class*="voiceUser_"] [class*="content_"]:hover { background: var(--secondary2-colour) !important; }
+[class*="tile_"], [class*="tileWrapper_"] { background: var(--secondary3-colour) !important; }
+
+/* ---------- Settings ---------- */
+[class*="standardSidebarView_"] [class*="item_"][class*="selected_"],
+[class*="side_"] [class*="item_"][class*="selected_"] {
+    background: var(--primary3-colour) !important;
+    color: var(--activetext-colour) !important;
+}
+[class*="side_"] [class*="item_"]:hover {
+    background: var(--secondary2-colour) !important;
+}
+
+/* Switches / checkboxes */
+[class*="container_"][class*="checked_"],
+[class*="checked_"] [class*="slider_"] {
+    background-color: var(--primary1-colour) !important;
+}
+
+/* ---------- Scrollbars (fallback) ---------- */
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary2-colour) !important;
+    border-color: transparent !important;
+}
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
